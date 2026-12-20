@@ -1,0 +1,49 @@
+{
+  "name": "@nirholas/pumpfun-github-claims",
+  "version": "0.1.0",
+  "description": "Pump.fun GitHub Claims: read-only Telegram alerts for the first fee-reward claim by a GitHub-linked developer on Solana",
+  "keywords": ["pump-fun", "solana", "telegram-bot", "github", "creator-fees", "on-chain-data", "typescript"],
+  "type": "module",
+  "engines": {
+    "node": "^22.20.0 || >=24.5.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "probe:endpoints": "node scripts/probe-endpoints.mjs --env .env",
+    "doctor": "node scripts/doctor.mjs --env .env",
+    "audit:claims": "node scripts/audit-first-claims.mjs --env .env",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^3.2.1",
+    "bs58": "^6.0.0",
+    "dotenv": "^18.0.10",
+    "grammy": "^1.48.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "nirholas",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nirholas/pumpfun-github-claims.git"
+  },
+  "homepage": "https://t.me/pumpfunclaims",
+  "bugs": {
+    "url": "https://github.com/nirholas/pumpfun-github-claims/issues"
+  }
+}
