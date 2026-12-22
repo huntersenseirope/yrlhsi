@@ -1,5 +1,5 @@
 # 📡 Signals → https://194-242-56-10.sslip.io/m/gh
-FROM node:25-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -7,7 +7,7 @@ COPY tsconfig.json ./
 COPY src/ src/
 RUN npm run build
 
-FROM node:25-alpine
+FROM node:26-alpine
 LABEL org.opencontainers.image.title="Pump.fun GitHub Claims"
 LABEL org.opencontainers.image.source="https://github.com/nirholas/pumpfun-github-claims"
 WORKDIR /app
